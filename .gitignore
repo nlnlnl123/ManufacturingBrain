@@ -99,3 +99,9 @@ vs_buildtools.exe
 # 学习笔记设计文档 - 不上传 GitHub
 重点设计/
 hermes-integration/auth.json
+
+# 临时脚本文件 - 不上传 GitHub
+_rewrite*.py
+_rewrite*.txt
+_push*.txt
+_push*.log
