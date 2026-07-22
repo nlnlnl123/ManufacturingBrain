@@ -1,0 +1,101 @@
+# ============================================================
+# Hermes + GBrain 制造业智能决策助手 - .gitignore
+# ============================================================
+
+# 凭据与本地配置
+.env
+.env.local
+.env.*.local
+
+# 敏感文件
+**/secrets/
+**/*.key
+**/*.pem
+token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Node
+node_modules/
+dist/
+.vite/
+*.local
+.npm/
+.eslintcache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 本地 AI 助手状态与记忆（含绝对路径，不可移植）
+.codebuddy/
+.deepeval/
+.hallmark/
+.reasonix/
+.superpowers/
+.trae/
+.trellis/
+.superpowers/sdd
+.github/workflows/
+handoffs/
+findings.md
+report.md
+report*.md
+命令合集.md
+知识点/
+
+# Docker
+**/Dockerfile.dev
+docker-compose.override.yml
+
+# 数据卷（容器内）
+**/neo4j/data/
+
+# 本地 embedding 模型目录
+qwen_embedding_06/
+**/neo4j/logs/
+**/postgres/data/
+**/redis/data/
+
+# 测试与日志
+logs/
+*.log
+test-results/
+playwright-report/
+playwright/.cache/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.bak
+
+# 缓存探测脚本（含 API 调用，不进 git）
+scripts/test_prompt_cache.py
+
+# 本地 embedding 服务二进制
+llama-bin/
+llama-bin.zip
+vs_buildtools.exe
+
+# 实习项目产出 - 不上传 GitHub
+实习项目产出-MfgBrain.md
+
+# 学习笔记设计文档 - 不上传 GitHub
+重点设计/
+hermes-integration/auth.json

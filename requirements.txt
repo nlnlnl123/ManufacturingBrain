@@ -1,0 +1,20 @@
+# =============================================================================
+# MfgBrain + Hermes 全量依赖
+# 在 requirements-base.txt 公共依赖基础上，叠加服务特有依赖
+# 安装: pip install -r requirements.txt
+# 注意: 本文件被 hermes-integration/Dockerfile 使用，需与 requirements-base.txt 一并 COPY
+# =============================================================================
+
+-r requirements-base.txt
+
+# ===== 服务特有依赖（不在 base 公共层中） =====
+
+# ----- MCP 框架 (mcp-server / hermes) -----
+fastmcp>=2.0,<3.0
+
+# ----- LLM 可观测性 (hermes langfuse 追踪) -----
+langfuse>=2.0.0
+
+# ----- 语义缓存 / Embedding (仅 embedding 服务使用) -----
+# 仅 embedding 服务使用，本地安装需 gcc/cmake 编译环境；容器侧见统一 Dockerfile 的 embedding stage
+llama-cpp-python==0.3.31

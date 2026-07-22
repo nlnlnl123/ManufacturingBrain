@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="MfgBrain-Architecture">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="990" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="t0" value="MfgBrain / Hermes 系统架构" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1f2d3d;" vertex="1" parent="1">
+          <mxGeometry x="345" y="12" width="300" height="32" as="geometry" />
+        </mxCell>
+
+
+
+        <!-- Layer bands (background) -->
+        <mxCell id="b1" value="" style="rounded=1;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#fff7ee;strokeColor=#f0d9bf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="900" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="" style="rounded=1;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#eef7ec;strokeColor=#cfe3c9;" vertex="1" parent="1">
+          <mxGeometry x="40" y="165" width="900" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="" style="rounded=1;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#eef4fc;strokeColor=#cfdef0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="305" width="900" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="" style="rounded=1;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#f4eff7;strokeColor=#ddd0e3;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="900" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="" style="rounded=1;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#eef4fc;strokeColor=#cfdef0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="900" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Layer titles -->
+        <mxCell id="bt1" value="① 数据接入层" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#b35c00;" vertex="1" parent="1">
+          <mxGeometry x="55" y="62" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bt2" value="② 存储层" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#3e7d2a;" vertex="1" parent="1">
+          <mxGeometry x="55" y="172" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bt3" value="③ 服务层" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#2f5fa3;" vertex="1" parent="1">
+          <mxGeometry x="55" y="312" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bt4" value="④ 智能体层" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#6b4a8f;" vertex="1" parent="1">
+          <mxGeometry x="55" y="457" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="bt5" value="⑤ 前端层" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#2f5fa3;" vertex="1" parent="1">
+          <mxGeometry x="55" y="597" width="160" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ① Data ingestion -->
+        <mxCell id="2" value="data-producer&lt;br&gt;(实时增量)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="160" y="80" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="mock_gen.generator&lt;br&gt;(一键灌数据)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="410" y="80" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="adapters&lt;br&gt;(SCADA/MES/ERP 预留)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="660" y="80" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ② Storage -->
+        <mxCell id="6" value="Neo4j&lt;br&gt;(知识图谱)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="140" y="190" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="TimescaleDB&lt;br&gt;(时序库)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="430" y="190" width="150" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Redis&lt;br&gt;(缓存/WS)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="720" y="190" width="150" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ③ Services -->
+        <mxCell id="8" value="backend&lt;br&gt;(MES REST API :8002)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="110" y="330" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="mfgbrain&lt;br&gt;(图谱引擎 :8080)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="330" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="mcp-server&lt;br&gt;(MCP 工具 :8001)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="530" y="330" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="embedding&lt;br&gt;(Qwen3-Embed :8651)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="740" y="330" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ④ Agent -->
+        <mxCell id="12" value="hermes-agent&lt;br&gt;(对话智能体 :8650)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="472" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ⑤ Frontend -->
+        <mxCell id="13" value="frontend&lt;br&gt;(React + nginx :3000)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="375" y="612" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: ingestion to TimescaleDB -->
+        <mxCell id="20" value="写入" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="灌数据" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="3" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="预留" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: services to storage -->
+        <mxCell id="23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.4;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="8" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="9" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="10" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="10" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="向量" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Internal: backend to mfgbrain -->
+        <mxCell id="24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="8" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Cache to Redis (dashed) -->
+        <mxCell id="29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="10" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="360" />
+              <mxPoint x="950" y="227" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="JWT / WS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="8" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="555" />
+              <mxPoint x="795" y="555" />
+              <mxPoint x="795" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Agent to mcp -->
+        <mxCell id="31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="12" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend to services -->
+        <mxCell id="32" value="/api/mes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="13" target="8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="144" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="/api/mfgbrain" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="13" target="9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" value="/api/hermes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="13" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

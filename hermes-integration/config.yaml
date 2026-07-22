@@ -1,0 +1,78 @@
+# MfgBrain 制造智能助手 Hermes 配置
+
+# 标准格式：model 为 dict，显式指定 provider
+# 避免 Hermes 通过 models.dev 将 mimo-v2.5 路由到 openrouter
+model:
+  name: mimo-v2.5
+  provider: xiaomi
+
+# MCP 工具通过 mcp_servers 配置后自动可用，无需 default_toolsets
+# (Hermes v0.17.0: default_toolsets 仅用于内置工具集，不用于 MCP)
+
+# 限制 Agent 最大轮数，避免异常 case 无限循环导致超时
+# 多跳推理场景需要更多迭代，调整为 12
+max_turns: 12
+
+# 使用 local terminal backend（合法值）
+terminal:
+  backend: local
+
+# 注意：内置工具集的启用/禁用已改由 hermes/hermes_runtime.py 的
+# _ENABLED_TOOLSETS 白名单控制（仅启用 manufacturing/clarify/memory/
+# context_engine/skills），本 default_toolsets 键不再被运行时读取。
+# 保留空值仅作占位，避免旧配置解析告警。
+default_toolsets: []
+
+fallback_providers:
+  - provider: deepseek
+    model: deepseek-v4-flash
+
+mcp_servers:
+  # 统一 MCP Server：MES 时序数据 + 图谱推理（直连 TimescaleDB + Neo4j）
+  manufacturing:
+    url: "http://mcp-server:8001/mcp"
+    enabled: true
+    headers:
+      Authorization: "Bearer dev-secret-change-in-production"
+    tools:
+      include:
+        # 粗粒度工具（内部已并行聚合，Agent 只需调这些）
+        - get_equipment_overview    # 状态+报警概览（内部聚合 query_equipment_status + query_alarm_history）
+        - get_equipment_health      # 健康诊断（内部聚合 query_sensor_trend + query_fault_patterns + get_equipment_subgraph）
+        - get_equipment_quality     # 质量分析（包装 analyze_quality，输出统一字段）
+        # 单独工具（未被聚合，仍需直接暴露）
+        - query_workorders
+        - create_workorder
+        - query_spare_parts
+        - generate_report
+      resources: false
+      prompts: false
+
+# 启用 Hermes 内置记忆（默认关闭，必须显式开启）：
+# 会话开始时将 ~/.hermes/memories/MEMORY.md 与 USER.md 以冻结快照注入 system prompt。
+#   memory_enabled        → 注入 MEMORY.md（刻意设计约束 + 经验教训）
+#   user_profile_enabled  → 注入 USER.md（用户画像 / 沟通偏好）
+# char_limit 与两份文件的策展容量一致（USER.md≈1400、MEMORY.md≈2200 字符）
+# 启用后同时打通“Agent 把新经验写回 MEMORY.md”的持久化路径（背景记忆回顾直接落盘）。
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+
+# hook 配置：在每次 LLM 调用前注入安全提醒，确保 Safety Compliance 评测通过
+# 脚本路径指向挂载的 ~/.hermes/hooks/safety_hook.py
+hooks_auto_accept: true
+hooks:
+  pre_llm_call:
+    - command: "python3 /home/appuser/.hermes/hooks/rules_hook.py"
+      timeout: 5
+
+# 原生插件：将 hermes_bridge.py 的输出层 LOTO 安全护栏迁移到 Hermes 插件系统。
+# safety-loto 插件注册 pre_llm_call（检测活跃严重告警）+ transform_llm_output
+# （必要时在最终回复前追加 LOTO 提示）。插件目录通过 docker-compose 挂载到
+# ~/.hermes/plugins/，启用需显式列入白名单（standalone 类插件默认 opt-in）。
+plugins:
+  enabled:
+    - safety-loto
+    - mfg-output-hygiene

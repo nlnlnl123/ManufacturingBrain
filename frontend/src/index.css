@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm monochrome substrate */
+  --color-bg: #fafaf9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f5f5f4;
+  --color-surface-hover: #f0f0ef;
+  --color-border: #e7e5e4;
+  --color-border-subtle: #f5f5f4;
+  --color-border-strong: #d6d3d1;
+
+  /* Charcoal text (WCAG AA/AAA on white) */
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-text-dim: #78716c;
+
+  /* Spot accents */
+  --color-danger: #dc2626;
+  --color-danger-dim: #991b1b;
+  --color-danger-surface: #fef2f2;
+  --color-success: #15803d;
+  --color-success-dim: #166534;
+  --color-success-surface: #f0fdf4;
+  --color-warning: #b45309;
+  --color-warning-dim: #92400e;
+  --color-warning-surface: #fffbeb;
+  --color-info: #0369a1;
+  --color-info-dim: #075985;
+  --color-info-surface: #f0f9ff;
+
+  /* Primary: warm charcoal + terracotta highlight */
+  --color-brand-50: #fafaf9;
+  --color-brand-100: #f5f5f4;
+  --color-brand-200: #e7e5e4;
+  --color-brand-300: #d6d3d1;
+  --color-brand-400: #a8a29e;
+  --color-brand-500: #78716c;
+  --color-brand-600: #57534e;
+  --color-brand-700: #44403c;
+  --color-brand-800: #292524;
+  --color-brand-900: #1c1917;
+
+  --color-accent: #c2410c;
+  --color-accent-dim: #9a3412;
+
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg text-text;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Remove scanline/noise overlay from dark theme */
+  body::before {
+    content: none;
+  }
+
+  html.dark body {
+    @apply bg-bg text-text;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 113, 108, 0.35);
+    border-radius: 0;
+  }
+
+  /* Clean panel with subtle border */
+  .panel {
+    @apply bg-surface border border-border;
+  }
+
+  .panel-raised {
+    @apply bg-surface border border-border-strong;
+  }
+
+  /* Label tag */
+  .label-terminal {
+    @apply inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-text-muted;
+  }
+
+  .label-terminal::before {
+    content: "[";
+  }
+
+  .label-terminal::after {
+    content: "]";
+  }
+
+  /* Status strips with left accent border */
+  .status-strip {
+    @apply relative pl-3 font-mono text-xs uppercase tracking-wider;
+  }
+
+  .status-strip::before {
+    content: "";
+    @apply absolute left-0 top-0 bottom-0 w-[2px];
+  }
+
+  .status-ok::before { @apply bg-success; }
+  .status-warn::before { @apply bg-warning; }
+  .status-danger::before { @apply bg-danger; }
+  .status-info::before { @apply bg-info; }
+  .status-inactive::before { @apply bg-border-strong; }
+
+  /* Monospace data readout */
+  .readout {
+    @apply font-mono text-text;
+  }
+
+  .readout-muted {
+    @apply font-mono text-text-muted;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply border-b border-border pb-4 mb-6;
+  }
+
+  .page-title {
+    @apply text-lg font-semibold tracking-tight text-text;
+  }
+
+  .page-subtitle {
+    @apply text-xs font-mono uppercase tracking-wider text-text-muted mt-1;
+  }
+
+  /* Form controls */
+  .input-brutal {
+    @apply bg-surface border border-border text-sm text-text placeholder:text-text-dim focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600/10 py-2;
+  }
+
+  .btn-brutal {
+    @apply bg-brand-900 text-white font-mono text-xs uppercase tracking-wider px-4 py-2 border border-brand-900 hover:bg-brand-800 active:scale-[0.98] transition-colors;
+  }
+
+  .btn-brutal:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply border border-border text-text-muted font-mono text-xs uppercase tracking-wider px-4 py-2 hover:bg-surface-raised hover:text-text active:scale-[0.98] transition-colors;
+  }
+}

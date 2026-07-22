@@ -1,0 +1,99 @@
+# ============================================================
+# Docker 构建上下文排除列表
+# 减少 "Sending build context to Docker daemon" 的大小和耗时
+# ============================================================
+
+# 凭据与本地配置
+.env
+.env.*
+!.env.example
+**/secrets/
+**/*.key
+**/*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+*.local
+.npm/
+.eslintcache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker 自身
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# 数据与日志
+logs/
+*.log
+assets/data/
+tmp/
+temp/
+*.tmp
+*.bak
+test-results/
+playwright-report/
+playwright/.cache/
+
+# 大体积本地模型/二进制（构建时不需要）
+qwen_embedding_06/
+llama-bin/
+
+# 文档与图片（不需要进镜像）
+*.md
+!hermes-integration/SOUL.md
+!hermes-integration/CONTEXT.md
+!hermes-integration/skills/*.md
+!hermes-integration/AGENTS.md
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.mp4
+*.mov
+
+# 测试代码（生产镜像不需要）
+tests/
+
+# 旧代码归档
+hermes/_legacy/
+
+# 本地笔记
+知识点/

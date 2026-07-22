@@ -1,0 +1,5 @@
+name: mfg-output-hygiene
+kind: standalone
+description: 输出卫生——在最终回复前剔除 AGENTS.md 禁止的"内部思考过程"措辞，只保留结论。
+provides_hooks:
+  - transform_llm_output

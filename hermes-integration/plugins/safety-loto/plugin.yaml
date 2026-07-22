@@ -1,0 +1,13 @@
+name: safety-loto
+version: 1.0.0
+description: >
+  Output-layer LOTO (Lockout/Tagout) safety guardrail, moved out of
+  hermes_bridge.py (_apply_safety_guardrail) into a native Hermes plugin.
+  Detects active critical alarms from conversation history (pre_llm_call) and,
+  when the final response contains an operation instruction without a LOTO
+  reminder, prepends the safety advisory (transform_llm_output).
+author: mfgbrain
+kind: standalone
+provides_hooks:
+  - pre_llm_call
+  - transform_llm_output
