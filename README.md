@@ -178,7 +178,7 @@ React 19 + Vite，生产态是纯静态产物 + 容器内 nginx 托管。路由�
 ```bash
 cp .env.example .env
 ```
-至少填 `MIMO_API_KEY`（Hermes Agent 调大模型用）。Docker Compose 自动读取项目目录下的 `.env` 做 `${VAR}` 替换。
+至少填 `MIMO_API_KEY JUDGE_API_KEY`（Hermes Agent 调大模型用）。Docker Compose 自动读取项目目录下的 `.env` 做 `${VAR}` 替换。
 
 ### 3. 清理可能的网络冲突（重要）
 compose 子网 `172.27.0.0/16`。若本机残留同名旧网络会启动失败：
@@ -252,10 +252,16 @@ docker compose -f docker-compose.dev.yml restart data-producer
 xiaomi 秘钥填写：
 `.env`：JUDGE_API_KEY 和 MIMO_API_KEY 同时填上
 
-**更改密钥**需重建容器：
+**更改密钥**需重建容器：    
 docker compose -f docker-compose.dev.yml up -d hermes-agent
-
-查看更改秘钥生效：
+    
+查看更改秘钥生效：   
 docker compose -f docker-compose.dev.yml exec hermes-agent env | findstr MIMO_API_KEY
-
+   
+日常启动（不会重建镜像）：
+docker compose -p 6 -f docker-compose.dev.yml --profile full up -d
+   
+查看容器健康命令：
+docker inspect --format '{{.Name}}: {{if .State.Health}}{{.State.Health.Status}}{{else}}no-healthcheck{{end}}' $(docker ps -aq)
+或 docker ps
 
