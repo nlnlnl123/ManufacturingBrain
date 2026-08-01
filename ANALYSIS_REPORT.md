@@ -38,42 +38,64 @@ MfgBrain 是一个面向制造车间的**设备监控 + 知识图谱 + Agent 智
 ### 1.3 系统架构总览
 
 ```mermaid
-graph TB
-    subgraph ① 数据接入
-        DP[data-producer<br/>实时增量]
-        MG[mock_gen.generator<br/>一键灌数据]
-        AD[adapters<br/>SCADA/MES/ERP预留]
+flowchart TB
+    direction TB
+
+    subgraph IN["① 数据接入"]
+        DP["data-producer<br/>实时增量"]
+        MG["mock_gen.generator<br/>一键灌数据"]
+        AD["adapters<br/>SCADA/MES/ERP预留"]
     end
-    subgraph ② 存储
-        NEO[(Neo4j<br/>知识图谱)]
-        TS[(TimescaleDB<br/>时序库)]
-        RD[(Redis<br/>缓存/WS)]
+
+    subgraph ST["② 存储"]
+        NEO[("Neo4j<br/>知识图谱")]
+        TS[("TimescaleDB<br/>时序库")]
+        RD[("Redis<br/>缓存/WS")]
     end
-    subgraph ③ 服务
-        BE[backend<br/>MES REST :8002]
-        MFB[mfgbrain<br/>图谱引擎 :8080]
-        MCP[mcp-server<br/>MCP工具 :8001]
-        EMB[embedding<br/>Qwen3-Embed :8651]
+
+    subgraph SV["③ 服务层"]
+        direction LR
+        BE["backend<br/>MES REST :8002"]
+        MFB["mfgbrain<br/>图谱引擎 :8080"]
+        MCP["mcp-server<br/>MCP 工具 :8001"]
+        EMB["embedding<br/>Qwen3-Embed :8651"]
     end
-    subgraph ④ 智能体
-        HER[hermes-agent<br/>对话智能体 :8650]
+
+    subgraph AG["④ 智能体"]
+        HER["hermes-agent<br/>对话智能体 :8650"]
     end
-    subgraph ⑤ 前端
-        FE[frontend<br/>React+nginx :3000]
+
+    subgraph FE2["⑤ 前端"]
+        FE["frontend<br/>React + nginx :3000"]
     end
+
+    %% 数据接入 → 存储
     DP --> TS
     MG --> TS
-    BE --> TS & RD
+
+    %% 服务 → 存储
+    BE --> TS
+    BE --> RD
     MFB --> NEO
-    MCP --> TS & NEO & RD
+    MCP --> TS
+    MCP --> NEO
+    MCP --> RD
+
+    %% 向量服务
     MCP --> EMB
-    BE -->|sync-incident| MFB
-    HER -->|MCP协议| MCP
     HER --> EMB
-    FE -->|/api/mes| BE
-    FE -->|/api/mfgbrain| MFB
-    FE -->|/api/hermes| HER
-    FE -->|/ws| BE
+
+    %% 服务间同步
+    BE -.->|"sync-incident"| MFB
+
+    %% 智能体 → 工具
+    HER -->|"MCP 协议"| MCP
+
+    %% 前端 → 各服务
+    FE -->|"/api/mes"| BE
+    FE -->|"/api/mfgbrain"| MFB
+    FE -->|"/api/hermes"| HER
+    FE -.->|"/ws 报警通道"| BE
 ```
 
 **关键解耦点**：
