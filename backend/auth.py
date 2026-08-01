@@ -202,3 +202,64 @@ async def verify_bearer_token_async(token_string: str) -> Optional[dict]:
     if jti and await is_token_revoked(jti):
         return None
     return claims
+
+
+# ---------------------------------------------------------------------------
+# 服务间认证（service-to-service，防内部端点裸奔）
+# ---------------------------------------------------------------------------
+# 内部服务（如 mfgbrain 调用 backend 的 /internal/sync-incident-to-graph）
+# 通过共享服务密钥签发的 JWT 校验身份，避免无鉴权暴露写接口。
+# 调用方应在请求头携带 `Authorization: Bearer <token>` 或 `X-Service-Token: <token>`，
+# 其中 token 用与 backend 相同的 JWT_SECRET/ALGORITHM 签发，且 claim 含 `svc=true`。
+import base64 as _base64
+
+_SERVICE_SCOPE = os.getenv("SERVICE_TOKEN_SCOPE", "internal")
+
+
+def create_service_token(scope: str = None) -> str:
+    """为内部服务签发 service-to-service 令牌（role=service，svc=true）"""
+    now = datetime.now(timezone.utc)
+    return jwt.encode(
+        {
+            "sub": "service-account",
+            "iat": now,
+            "exp": now + timedelta(days=365),
+            "role": "service",
+            "svc": True,
+            "scope": scope or _SERVICE_SCOPE,
+            "iss": JWT_ISSUER,
+            "aud": JWT_AUDIENCE,
+            "j!,i": uuid.uuid4().hex,
+        },
+        _signing_key(),
+        algorithm=ALGORITHM,
+        headers={"kid": JWT_KID},
+    )
+
+
+def verify_service_token_raw(token: str) -> Optional[dict]:
+    """校验服务令牌，要求 claim 含 svc=true 且算法/签发方/受众匹配。"""
+    try:
+        claims = jwt.decode(
+            token,
+            _verification_key(),
+            algorithms=[ALGORITHM],
+            issuer=JWT_ISSUER,
+            audience=JWT_AUDIENCE,
+        )
+    except JWTError:
+        return None
+    if not claims.get("svc"):
+        return None
+    return claims
+
+
+async def verify_service_token(token_string: str) -> Optional[dict]:
+    """异步校验（含吊销检查），供路由依赖使用。"""
+    claims = verify_service_token_raw(token_string)
+    if not claims:
+        return None
+    jti = claims.get("jti")
+    if jti and await is_token_revoked(jti):
+        return None
+    return claims

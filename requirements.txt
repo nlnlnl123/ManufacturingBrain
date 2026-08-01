@@ -17,4 +17,4 @@ langfuse>=2.0.0
 
 # ----- 语义缓存 / Embedding (仅 embedding 服务使用) -----
 # 仅 embedding 服务使用，本地安装需 gcc/cmake 编译环境；容器侧见统一 Dockerfile 的 embedding stage
-llama-cpp-python==0.3.31
+#llama-cpp-python==0.3.31

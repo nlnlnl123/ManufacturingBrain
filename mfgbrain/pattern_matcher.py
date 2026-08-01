@@ -161,7 +161,8 @@ def _symptom_similarity(
         if best_match and best_score > 0.3:  # 分词匹配阈值比 Levenshtein 稍低
             matched.append(best_match)
 
-    similarity = sum(scores) / len(scores) if scores else 0.0
+    raw = sum(scores) / len(scores) if scores else 0.0
+    similarity = max(0.0, min(1.0, raw))  # 显式钳制到 [0,1]，保证与 alarm_overlap 同量纲
     return similarity, matched
 
 
@@ -179,7 +180,8 @@ def _alarm_overlap(
     s_trigger = {str(c) for c in triggered}
     s_pattern = {str(c) for c in pattern_alarms}
     matched = s_trigger & s_pattern
-    return len(matched) / len(s_trigger) if s_trigger else 0.0, sorted(matched)
+    raw = len(matched) / len(s_trigger) if s_trigger else 0.0
+    return max(0.0, min(1.0, raw)), sorted(matched)  # 钳制到 [0,1]，与 symptom 同量纲
 
 
 # ---------------------------------------------------------------------------

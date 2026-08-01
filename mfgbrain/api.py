@@ -36,7 +36,7 @@ import structlog
 
 logger = structlog.get_logger().bind()
 
-from .auth import get_current_user, UserInfo
+from .auth import get_current_user, UserInfo, verify_service_token
 
 from .client import (
     MfgBrainConnectionError,
@@ -273,6 +273,7 @@ def _register_routes(app: FastAPI) -> None:
     async def sync_incident_to_graph(
         request: Request,
         payload: IncidentSyncRequest,
+        _svc: UserInfo = Depends(verify_service_token),
     ):
         """把事件中的工单/维修记录同步到知识图谱，建立 TRIGGERED_BY/ADDRESSES/RECORDED_FOR 关系"""
         repo: GraphRepository = request.app.state.repo
